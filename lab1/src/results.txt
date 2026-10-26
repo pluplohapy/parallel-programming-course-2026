@@ -1,0 +1,112 @@
+❯ java -cp out metrics.Main zipf
+values=1048576, bucket0=371048, bucket0%=35.39%
+❯ java -cp out metrics.Main bench single 1
+
+snap count: 13664664638
+single,1,457.842,13664664638
+
+❯ java -cp out metrics.Main zipf
+values=1048576, bucket0=371048, bucket0%=35.39%
+❯ java -cp out metrics.Main bench single 1
+snap count: 13414895024
+single,1,449.722,13414895024
+java -cp out metrics.Main bench single 1
+snap count: 13798655552
+single,1,462.530,13798655552
+
+
+
+❯ for t in 1 2 4 8; do java -cp out metrics.Main bench empty $t; done
+
+snap count: 0
+empty,1,105.514,0
+snap count: 0
+empty,2,39.528,0
+snap count: 0
+empty,4,34.094,0
+snap count: 0
+empty,8,23.849,0
+
+for t in 1 2 4 8; do java -cp out metrics.Main bench mutex $t; done
+snap count: 3047166169
+mutex,1,101.431,3047166169
+snap count: 723516266
+mutex,2,24.006,723516266
+snap count: 735890895
+mutex,4,24.873,735890895
+snap count: 781430830
+mutex,8,26.433,781430830
+
+❯ for t in 1 2 4 8 16; do java -cp out metrics.Main bench mutex $t; done
+snap count: 3013309405
+mutex,1,100.365,3013309405
+snap count: 719330898
+mutex,2,23.918,719330898
+snap count: 791461399
+mutex,4,26.813,791461399
+snap count: 784474140
+mutex,8,26.549,784474140
+snap count: 752001939
+mutex,16,24.665,752001939
+
+
+
+
+javac -d out src/metrics/*.java src/metrics/collectors/*.java
+❯ for t in 1 2 4 8 16; do java -cp out metrics.Main bench striped $t; done
+snap count: 2670132683
+striped,1,87.847,2670132683
+snap count: 530584503
+striped,2,17.645,530584503
+snap count: 470087824
+striped,4,15.576,470087824
+snap count: 468085107
+striped,8,15.493,468085107
+snap count: 501202611
+striped,16,16.652,501202611
+java -cp out metrics.Main stress striped 4 10000
+striped: broken=96.19% (9619 snapshots), sum<count=9358, sum>count=261, finalCount-totalCalls=0
+
+
+
+
+ javac -d out src/metrics/*.java src/metrics/collectors/*.java
+❯ for t in 1 2 4 8 16; do java -cp out metrics.Main bench tls $t; done
+snap count: 4665144928
+tls,1,151.596,4665144928
+snap count: 9264433718
+tls,2,298.417,9264433718
+snap count: 17516287320
+tls,4,565.756,17516287320
+snap count: 20744173545
+tls,8,665.333,20744173545
+snap count: 19588578935
+tls,16,631.875,19588578935
+ java -cp out metrics.Main stress tls 4 10000
+tls: broken=99.32% (9932 snapshots), sum<count=9932, sum>count=0, finalCount-totalCalls=0
+
+
+java -cp out metrics.Main stress tls 4 10000
+tls: broken=99.32% (9932 snapshots), sum<count=9932, sum>count=0, finalCount-totalCalls=0
+❯ javac -d out src/metrics/*.java src/metrics/collectors/*.java
+❯ java -cp out metrics.Main stress double 4 10000
+double: broken=0.00% (0 snapshots), sum<count=0, sum>count=0, finalCount-totalCalls=0
+❯ java -cp out metrics.Main stress double-broken 4 10000
+double-broken: broken=96.51% (9651 snapshots), sum<count=9651, sum>count=0, finalCount-totalCalls=3139
+❯ java -cp out metrics.Main stress double-broken 4 10000
+double-broken: broken=93.17% (9317 snapshots), sum<count=9317, sum>count=0, finalCount-totalCalls=2146
+❯ java -cp out metrics.Main stress double-broken 4 10000
+double-broken: broken=90.11% (9011 snapshots), sum<count=9011, sum>count=0, finalCount-totalCalls=533
+❯ java -cp out metrics.Main stress double-broken 4 10000
+double-broken: broken=95.64% (9564 snapshots), sum<count=9564, sum>count=0, finalCount-totalCalls=99
+❯ for t in 1 2 4 8 16; do java -cp out metrics.Main bench double $t; done
+snap count: 3596623854
+double,1,116.654,3596623854
+snap count: 7143813021
+double,2,227.570,7143813021
+snap count: 13565151145
+double,4,434.941,13565151145
+snap count: 15628562983
+double,8,515.407,15628562983
+snap count: 15467708011
+double,16,499.525,15467708011

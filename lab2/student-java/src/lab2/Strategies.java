@@ -68,7 +68,7 @@ public final class Strategies {
         }
 
         private boolean isPreemption(int thread, List<Integer> enabled, int last) {
-            return last >= 0 && thread != last && enabled.contains(last);
+            return last >= 0 && thread != last && enabled.contains(last); // это не первое решение, выбрали не того кто работал в прошлый раз, прошлый поток все еще мог бы работать
         }
 
         public int pick(List<Integer> enabled, int last) {

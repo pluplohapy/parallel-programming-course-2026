@@ -1,0 +1,36 @@
+mock: 9600000 flights, 40 airlines, indexed in 830 ms, listening on 127.0.0.1:17700
+$ /usr/bin/time -l java -Xmx2g -cp /private/tmp/lab3-stage2-run.pjH1AY/classes lab3.Harness --data ../data --impl lab3.VirtualAggregator --port 17700 --rate 200 --seconds 20 --warmup 5
+impl lab3.VirtualAggregator, 5000 search templates, deadline 300 ms, 20 s + 5 s warm-up per rate, options {}
+   rate       n    p50ms    p99ms    maxms  late% partial% answered%  wrong  orphans  LIMIT  req/srch  threads   rssMB
+    200    4000    233.3    299.3    439.7   0.95    27.20     97.63     29        0      0      37.4       27       0   fails
+first problems:
+  rate 200: search 1396: route 18: UNPRICED, but the mock had answered OK for every flight before the answer
+  rate 200: search 1397: route 5: UNPRICED, but the mock had answered OK for every flight before the answer
+  rate 200: search 1401: route 1: UNPRICED, but the mock had answered OK for every flight before the answer
+  rate 200: search 1404: route 1: UNPRICED, but the mock had answered OK for every flight before the answer
+  rate 200: search 1406: route 3: UNPRICED, but the mock had answered OK for every flight before the answer
+  rate 200: search 1407: route 1: UNPRICED, but the mock had answered OK for every flight before the answer
+  rate 200: search 1408: route 8: UNPRICED, but the mock had answered OK for every flight before the answer
+  rate 200: search 1410: route 18: UNPRICED, but the mock had answered OK for every flight before the answer
+  rate 200: search 1411: route 1: UNPRICED, but the mock had answered OK for every flight before the answer
+  rate 200: search 1412: route 3: UNPRICED, but the mock had answered OK for every flight before the answer
+       27.03 real        20.00 user         5.87 sys
+           511754240  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              138754  page reclaims
+                 119  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+              196171  messages sent
+              452163  messages received
+                  30  signals received
+                 340  voluntary context switches
+              504289  involuntary context switches
+        283133154687  instructions retired
+         71548934651  cycles elapsed
+           460475968  peak memory footprint
+Mock cumulative CPU time before   1:58.52 after   2:26.04
+Mock STATS {"requests":187073,"ok":181140,"err":2140,"limit":0,"cancelled":3793,"orphans":0,"searchesDone":5000,"badLines":0,"inFlightNow":0,"maxInFlight":{"TK":158,"LH":138,"EK":118,"KL":119,"AF":136,"QR":105,"BA":145,"IB":159,"SU":58,"TP":31,"U6":38,"S7":37,"FZ":37,"PC":33,"W6":50,"FR":20,"U2":20,"LX":48,"OS":51,"SK":38,"AY":37,"LO":20,"OK":48,"BT":49,"A3":76,"RO":48,"FB":30,"JU":43,"MS":37,"RJ":42,"ME":38,"PS":50,"HY":42,"KC":48,"J2":45,"VY":46,"UX":37,"AZ":53,"G9":33,"DY":46}}

@@ -1,0 +1,43 @@
+mock: 9600000 flights, 40 airlines, indexed in 772 ms, listening on 127.0.0.1:17700
+
+$ /usr/bin/time -l java -Xmx2g -XX:+UseZGC -XX:+ZGenerational -Xlog:gc\,safepoint:file=/private/tmp/lab3-stage2-diag.sRgVYC/harness-300-gc.txt:uptime\,level\,tags -cp /private/tmp/lab3-stage2-run.ss9Ex2/classes lab3.Harness --data ../data --impl lab3.VirtualAggregator --port 17700 --rate 300 --seconds 20 --warmup 5
+impl lab3.VirtualAggregator, 5000 search templates, deadline 300 ms, 20 s + 5 s warm-up per rate, options {}
+   rate       n    p50ms    p99ms    maxms  late% partial% answered%  wrong  orphans  LIMIT  req/srch  threads   rssMB
+    300    6000    286.1    295.6    319.3   0.32    69.05     88.12     19        0      0      37.3       27       0   fails
+first problems:
+  rate 300: search 2480: route 7: UNPRICED, but the mock had answered OK for every flight before the answer
+  rate 300: search 2541: route 12: UNPRICED, but the answers show NO_SEATS
+  rate 300: search 2556: route 12: UNPRICED, but the answers show NO_SEATS
+  rate 300: search 2557: route 3: UNPRICED, but the mock had answered OK for every flight before the answer
+  rate 300: search 4041: route 13: UNPRICED, but the mock had answered OK for every flight before the answer
+  rate 300: search 4145: route 4: UNPRICED, but the mock had answered OK for every flight before the answer
+  rate 300: search 4148: route 5: UNPRICED, but the mock had answered OK for every flight before the answer
+  rate 300: search 4151: route 1: UNPRICED, but the mock had answered OK for every flight before the answer
+  rate 300: search 4159: route 25: UNPRICED, but the mock had answered OK for every flight before the answer
+  rate 300: search 4161: route 1: UNPRICED, but the mock had answered OK for every flight before the answer
+       27.19 real        31.80 user        12.51 sys
+          1280294912  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              826382  page reclaims
+                1049  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+              317353  messages sent
+              594711  messages received
+                  82  signals received
+               12313  voluntary context switches
+              774522  involuntary context switches
+        405168823386  instructions retired
+        117542230189  cycles elapsed
+          2037258816  peak memory footprint
+Mock cumulative CPU time before   0:01.53 after   0:46.94
+Mock STATS {"requests":280556,"ok":249233,"err":3010,"limit":0,"cancelled":28313,"orphans":0,"searchesDone":7501,"badLines":0,"inFlightNow":0,"maxInFlight":{"TK":190,"LH":170,"EK":160,"KL":150,"AF":190,"QR":160,"BA":190,"IB":200,"SU":60,"TP":40,"U6":50,"S7":59,"FZ":40,"PC":48,"W6":50,"FR":20,"U2":20,"LX":50,"OS":76,"SK":50,"AY":59,"LO":20,"OK":66,"BT":72,"A3":90,"RO":82,"FB":30,"JU":54,"MS":59,"RJ":56,"ME":64,"PS":50,"HY":70,"KC":70,"J2":50,"VY":70,"UX":55,"AZ":60,"G9":40,"DY":70}}
+
+Largest safepoint after 5 s uptime in /private/tmp/lab3-stage2-diag.sRgVYC/harness-300-gc.txt:
+[15.293s][info][safepoint] Safepoint "Cleanup", Time since last: 2006824834 ns, Reaching safepoint: 3888666 ns, Cleanup: 107125 ns, At safepoint: 4584 ns, Leaving safepoint: 14375 ns, Total: 4014750 ns
+
+Largest safepoint after 5 s uptime in /private/tmp/lab3-stage2-diag.sRgVYC/mock-gc.txt:
+[6.502s][info][safepoint] Safepoint "G1CollectForAllocation", Time since last: 194146417 ns, Reaching safepoint: 59167 ns, Cleanup: 7833 ns, At safepoint: 107214042 ns, Leaving safepoint: 9833 ns, Total: 107290875 ns

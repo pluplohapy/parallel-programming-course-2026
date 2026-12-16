@@ -1,0 +1,185 @@
+mock: 9600000 flights, 40 airlines, indexed in 830 ms, listening on 127.0.0.1:17700
+
+$ /usr/bin/time -l java -Xmx2g -cp /private/tmp/lab3-stage2-run.pjH1AY/classes lab3.Harness --data ../data --impl lab3.VirtualAggregator --port 17700 --rate 25 --seconds 20 --warmup 5
+impl lab3.VirtualAggregator, 5000 search templates, deadline 300 ms, 20 s + 5 s warm-up per rate, options {}
+   rate       n    p50ms    p99ms    maxms  late% partial% answered%  wrong  orphans  LIMIT  req/srch  threads   rssMB
+     25     500    232.5    295.3    295.4   0.00    21.20     99.19      0        0      0      37.4       27       0   HOLDS
+       26.95 real         7.66 user         1.39 sys
+           345702400  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               31454  page reclaims
+                  29  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+               24193  messages sent
+               59625  messages received
+                  10  signals received
+                  72  voluntary context switches
+               70674  involuntary context switches
+         47769678520  instructions retired
+         14216036714  cycles elapsed
+           163416960  peak memory footprint
+Mock cumulative CPU time before   1:05.71 after   1:13.35
+Mock STATS {"requests":23373,"ok":22927,"err":257,"limit":0,"cancelled":189,"orphans":0,"searchesDone":625,"badLines":0,"inFlightNow":0,"maxInFlight":{"TK":12,"LH":13,"EK":16,"KL":12,"AF":12,"QR":10,"BA":12,"IB":11,"SU":9,"TP":6,"U6":5,"S7":7,"FZ":4,"PC":6,"W6":10,"FR":7,"U2":8,"LX":7,"OS":7,"SK":9,"AY":6,"LO":7,"OK":8,"BT":5,"A3":8,"RO":11,"FB":7,"JU":5,"MS":5,"RJ":7,"ME":7,"PS":6,"HY":6,"KC":7,"J2":5,"VY":6,"UX":4,"AZ":9,"G9":6,"DY":9}}
+
+$ /usr/bin/time -l java -Xmx2g -cp /private/tmp/lab3-stage2-run.pjH1AY/classes lab3.Harness --data ../data --impl lab3.VirtualAggregator --port 17700 --rate 50 --seconds 20 --warmup 5
+impl lab3.VirtualAggregator, 5000 search templates, deadline 300 ms, 20 s + 5 s warm-up per rate, options {}
+   rate       n    p50ms    p99ms    maxms  late% partial% answered%  wrong  orphans  LIMIT  req/srch  threads   rssMB
+     50    1000    225.5    294.5    298.5   0.00    19.90     99.26      0        0      0      37.5       27       0   HOLDS
+       26.96 real         9.60 user         2.15 sys
+           356614144  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               47817  page reclaims
+                  29  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+               48376  messages sent
+              118509  messages received
+                  13  signals received
+                  90  voluntary context switches
+              133902  involuntary context switches
+         81103140517  instructions retired
+         21993684501  cycles elapsed
+           162237504  peak memory footprint
+Mock cumulative CPU time before   1:13.35 after   1:23.87
+Mock STATS {"requests":46772,"ok":45915,"err":509,"limit":0,"cancelled":348,"orphans":0,"searchesDone":1250,"badLines":0,"inFlightNow":0,"maxInFlight":{"TK":19,"LH":16,"EK":24,"KL":15,"AF":17,"QR":12,"BA":20,"IB":17,"SU":13,"TP":7,"U6":8,"S7":10,"FZ":7,"PC":8,"W6":14,"FR":11,"U2":11,"LX":10,"OS":10,"SK":10,"AY":10,"LO":12,"OK":12,"BT":7,"A3":13,"RO":14,"FB":11,"JU":8,"MS":8,"RJ":10,"ME":9,"PS":13,"HY":9,"KC":14,"J2":7,"VY":8,"UX":8,"AZ":14,"G9":9,"DY":13}}
+
+$ /usr/bin/time -l java -Xmx2g -cp /private/tmp/lab3-stage2-run.pjH1AY/classes lab3.Harness --data ../data --impl lab3.VirtualAggregator --port 17700 --rate 100 --seconds 20 --warmup 5
+impl lab3.VirtualAggregator, 5000 search templates, deadline 300 ms, 20 s + 5 s warm-up per rate, options {}
+   rate       n    p50ms    p99ms    maxms  late% partial% answered%  wrong  orphans  LIMIT  req/srch  threads   rssMB
+    100    2000    225.6    294.3    295.4   0.00    21.05     99.26      0        0      0      37.5       27       0   HOLDS
+       26.96 real        11.57 user         2.69 sys
+           369786880  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               37207  page reclaims
+                  31  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+               96898  messages sent
+              235424  messages received
+                  19  signals received
+                 188  voluntary context switches
+              244203  involuntary context switches
+        147144226847  instructions retired
+         35426429002  cycles elapsed
+           173149184  peak memory footprint
+Mock cumulative CPU time before   1:23.87 after   1:38.40
+Mock STATS {"requests":93706,"ok":91883,"err":1140,"limit":0,"cancelled":683,"orphans":0,"searchesDone":2500,"badLines":0,"inFlightNow":0,"maxInFlight":{"TK":30,"LH":25,"EK":41,"KL":23,"AF":33,"QR":21,"BA":30,"IB":23,"SU":23,"TP":11,"U6":12,"S7":17,"FZ":9,"PC":13,"W6":21,"FR":16,"U2":15,"LX":13,"OS":14,"SK":15,"AY":17,"LO":17,"OK":20,"BT":11,"A3":19,"RO":23,"FB":19,"JU":13,"MS":10,"RJ":14,"ME":14,"PS":18,"HY":17,"KC":19,"J2":10,"VY":15,"UX":9,"AZ":23,"G9":13,"DY":20}}
+
+$ /usr/bin/time -l java -Xmx2g -cp /private/tmp/lab3-stage2-run.pjH1AY/classes lab3.Harness --data ../data --impl lab3.VirtualAggregator --port 17700 --rate 150 --seconds 20 --warmup 5
+impl lab3.VirtualAggregator, 5000 search templates, deadline 300 ms, 20 s + 5 s warm-up per rate, options {}
+   rate       n    p50ms    p99ms    maxms  late% partial% answered%  wrong  orphans  LIMIT  req/srch  threads   rssMB
+    150    3000    225.8    293.8    299.6   0.00    21.00     99.22      0        0      0      37.4       27       0   HOLDS
+       26.99 real        15.37 user         3.62 sys
+           445186048  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               46243  page reclaims
+                  29  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+              145201  messages sent
+              349751  messages received
+                  34  signals received
+                  77  voluntary context switches
+              353082  involuntary context switches
+        213490966410  instructions retired
+         51259345377  cycles elapsed
+           287804608  peak memory footprint
+Mock cumulative CPU time before   1:38.40 after   1:58.52
+Mock STATS {"requests":140360,"ok":137628,"err":1649,"limit":0,"cancelled":1083,"orphans":0,"searchesDone":3751,"badLines":0,"inFlightNow":0,"maxInFlight":{"TK":43,"LH":37,"EK":60,"KL":33,"AF":44,"QR":24,"BA":39,"IB":31,"SU":34,"TP":14,"U6":15,"S7":21,"FZ":12,"PC":20,"W6":26,"FR":20,"U2":19,"LX":16,"OS":22,"SK":20,"AY":22,"LO":20,"OK":22,"BT":14,"A3":25,"RO":31,"FB":23,"JU":17,"MS":12,"RJ":20,"ME":19,"PS":19,"HY":22,"KC":26,"J2":12,"VY":20,"UX":14,"AZ":30,"G9":17,"DY":25}}
+
+
+$ /usr/bin/time -l java -Xmx2g -Xlog:gc\,safepoint:file=/private/tmp/lab3-stage2-diag.wH591K/harness-gc.txt:uptime\,level\,tags -cp /private/tmp/lab3-stage2-run.RZSAjC/classes lab3.Harness --data ../data --impl lab3.VirtualAggregator --port 17700 --rate 200 --seconds 20 --warmup 5
+impl lab3.VirtualAggregator, 5000 search templates, deadline 300 ms, 20 s + 5 s warm-up per rate, options {}
+   rate       n    p50ms    p99ms    maxms  late% partial% answered%  wrong  orphans  LIMIT  req/srch  threads   rssMB
+    200    4000    227.5    292.0    295.1   0.00    22.05     99.22      0        0      0      37.4       27       0   HOLDS
+       27.00 real        20.14 user         4.62 sys
+           503480320  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               39497  page reclaims
+                  13  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+              193866  messages sent
+              462653  messages received
+                  52  signals received
+                  74  voluntary context switches
+              476144  involuntary context switches
+        293719542082  instructions retired
+         69911155837  cycles elapsed
+           303500672  peak memory footprint
+Mock cumulative CPU time before   0:01.51 after   0:28.92
+Mock STATS {"requests":187172,"ok":183265,"err":2237,"limit":0,"cancelled":1670,"orphans":0,"searchesDone":5000,"badLines":0,"inFlightNow":0,"maxInFlight":{"TK":127,"LH":78,"EK":113,"KL":104,"AF":89,"QR":77,"BA":100,"IB":92,"SU":49,"TP":30,"U6":22,"S7":34,"FZ":21,"PC":20,"W6":44,"FR":20,"U2":20,"LX":23,"OS":46,"SK":32,"AY":27,"LO":20,"OK":44,"BT":38,"A3":55,"RO":51,"FB":30,"JU":25,"MS":31,"RJ":27,"ME":29,"PS":33,"HY":35,"KC":44,"J2":33,"VY":47,"UX":24,"AZ":47,"G9":39,"DY":45}}
+mock: 9600000 flights, 40 airlines, indexed in 828 ms, listening on 127.0.0.1:17700
+
+$ /usr/bin/time -l java -Xmx2g -Xlog:gc\,safepoint:file=/private/tmp/lab3-stage2-diag.W0q0dI/harness-250-gc.txt:uptime\,level\,tags -cp /private/tmp/lab3-stage2-run.N3aQjp/classes lab3.Harness --data ../data --impl lab3.VirtualAggregator --port 17700 --rate 250 --seconds 20 --warmup 5
+impl lab3.VirtualAggregator, 5000 search templates, deadline 300 ms, 20 s + 5 s warm-up per rate, options {}
+   rate       n    p50ms    p99ms    maxms  late% partial% answered%  wrong  orphans  LIMIT  req/srch  threads   rssMB
+    250    5000    229.3    290.8    295.5   0.00    22.50     99.19      0        0      0      37.4       27       0   HOLDS
+       27.01 real        24.07 user         6.35 sys
+           578830336  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               73879  page reclaims
+                  13  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+              242215  messages sent
+              568996  messages received
+                  55  signals received
+                  80  voluntary context switches
+              593195  involuntary context switches
+        351438538206  instructions retired
+         85190563613  cycles elapsed
+           378015104  peak memory footprint
+Mock cumulative CPU time before   0:01.42 after   0:35.65
+Mock STATS {"requests":233900,"ok":229195,"err":2703,"limit":0,"cancelled":2002,"orphans":0,"searchesDone":6250,"badLines":0,"inFlightNow":0,"maxInFlight":{"TK":112,"LH":85,"EK":113,"KL":92,"AF":94,"QR":67,"BA":106,"IB":87,"SU":50,"TP":28,"U6":28,"S7":37,"FZ":22,"PC":22,"W6":48,"FR":20,"U2":20,"LX":30,"OS":42,"SK":32,"AY":31,"LO":20,"OK":37,"BT":37,"A3":52,"RO":51,"FB":30,"JU":27,"MS":27,"RJ":35,"ME":34,"PS":33,"HY":31,"KC":43,"J2":30,"VY":42,"UX":25,"AZ":48,"G9":36,"DY":45}}
+
+$ /usr/bin/time -l java -Xmx2g -Xlog:gc\,safepoint:file=/private/tmp/lab3-stage2-diag.W0q0dI/harness-300-gc.txt:uptime\,level\,tags -cp /private/tmp/lab3-stage2-run.N3aQjp/classes lab3.Harness --data ../data --impl lab3.VirtualAggregator --port 17700 --rate 300 --seconds 20 --warmup 5
+impl lab3.VirtualAggregator, 5000 search templates, deadline 300 ms, 20 s + 5 s warm-up per rate, options {}
+   rate       n    p50ms    p99ms    maxms  late% partial% answered%  wrong  orphans  LIMIT  req/srch  threads   rssMB
+    300    6000    271.5    291.3    324.2   0.12    37.20     98.39      2        0      0      37.4       27       0   fails
+first problems:
+  rate 300: search 2475: route 4: UNPRICED, but the mock had answered OK for every flight before the answer
+  rate 300: search 2469: route 10: UNPRICED, but the mock had answered OK for every flight before the answer
+       27.01 real        28.85 user         8.55 sys
+           736215040  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              149766  page reclaims
+                  32  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+              292487  messages sent
+              670486  messages received
+                  69  signals received
+                  97  voluntary context switches
+              721202  involuntary context switches
+        418402443486  instructions retired
+        102913368752  cycles elapsed
+           605441856  peak memory footprint
+Mock cumulative CPU time before   0:35.65 after   1:15.30
+Mock STATS {"requests":280651,"ok":273284,"err":3103,"limit":0,"cancelled":4264,"orphans":0,"searchesDone":7501,"badLines":0,"inFlightNow":0,"maxInFlight":{"TK":133,"LH":94,"EK":136,"KL":106,"AF":128,"QR":82,"BA":108,"IB":102,"SU":51,"TP":31,"U6":35,"S7":47,"FZ":27,"PC":33,"W6":50,"FR":20,"U2":20,"LX":50,"OS":44,"SK":43,"AY":45,"LO":20,"OK":39,"BT":44,"A3":60,"RO":63,"FB":30,"JU":36,"MS":29,"RJ":43,"ME":40,"PS":50,"HY":42,"KC":57,"J2":37,"VY":40,"UX":30,"AZ":60,"G9":37,"DY":44}}
+
+Selected diagnostic JVM event corresponding to the 300/s run:
+[8.730s][info][gc       ] GC(45) Pause Young (Prepare Mixed) (G1 Evacuation Pause) 212M->145M(352M) 31.955ms
+[8.730s][info][safepoint] Safepoint "G1CollectForAllocation", Time since last: 235538875 ns, Reaching safepoint: 88250 ns, Cleanup: 68667 ns, At safepoint: 32091917 ns, Leaving safepoint: 37875 ns, Total: 32286709 ns

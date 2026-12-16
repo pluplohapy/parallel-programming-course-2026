@@ -1,0 +1,51 @@
+mock: 9600000 flights, 40 airlines, indexed in 830 ms, listening on 127.0.0.1:17700
+
+$ /usr/bin/time -l java -Xmx2g -cp /private/tmp/lab3-stage2-run.pjH1AY/classes lab3.Harness --data ../data --impl lab3.StudentAggregator --port 17700 --rate 25 --seconds 20 --warmup 5 --opt pool=100
+impl lab3.StudentAggregator, 5000 search templates, deadline 300 ms, 20 s + 5 s warm-up per rate, options {pool=100}
+   rate       n    p50ms    p99ms    maxms  late% partial% answered%  wrong  orphans  LIMIT  req/srch  threads   rssMB
+     25     500    225.4    295.2    295.5   0.00    22.00     99.24      0        0      0      37.4      118       0   HOLDS
+       26.99 real         7.07 user         1.70 sys
+           344408064  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               42439  page reclaims
+                  13  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+               24186  messages sent
+               59693  messages received
+                  11  signals received
+               22468  voluntary context switches
+               67329  involuntary context switches
+         47376647822  instructions retired
+         14705760040  cycles elapsed
+           176164224  peak memory footprint
+Mock cumulative CPU time before   0:01.54 after   0:11.11
+Mock STATS {"requests":23384,"ok":22949,"err":268,"limit":0,"cancelled":167,"orphans":0,"searchesDone":625,"badLines":0,"inFlightNow":0,"maxInFlight":{"TK":14,"LH":12,"EK":17,"KL":10,"AF":12,"QR":10,"BA":14,"IB":10,"SU":10,"TP":5,"U6":5,"S7":7,"FZ":4,"PC":6,"W6":9,"FR":8,"U2":7,"LX":7,"OS":8,"SK":6,"AY":8,"LO":7,"OK":10,"BT":5,"A3":8,"RO":10,"FB":8,"JU":5,"MS":6,"RJ":7,"ME":6,"PS":6,"HY":7,"KC":8,"J2":5,"VY":7,"UX":4,"AZ":9,"G9":7,"DY":9}}
+
+$ /usr/bin/time -l java -Xmx2g -cp /private/tmp/lab3-stage2-run.pjH1AY/classes lab3.Harness --data ../data --impl lab3.StudentAggregator --port 17700 --rate 35 --seconds 20 --warmup 5 --opt pool=100
+impl lab3.StudentAggregator, 5000 search templates, deadline 300 ms, 20 s + 5 s warm-up per rate, options {pool=100}
+   rate       n    p50ms    p99ms    maxms  late% partial% answered%  wrong  orphans  LIMIT  req/srch  threads   rssMB
+     35     700    285.6    295.2    296.0   0.00    45.71     97.80      0        0      0      37.6      118       0   fails
+       27.06 real         7.99 user         1.72 sys
+           365117440  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               51427  page reclaims
+                 436  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+               34458  messages sent
+               82778  messages received
+                   9  signals received
+               31052  voluntary context switches
+               57501  involuntary context switches
+         60048438515  instructions retired
+         17616765595  cycles elapsed
+           176868608  peak memory footprint
+Mock cumulative CPU time before   0:11.11 after   0:20.77
+Mock STATS {"requests":32853,"ok":31785,"err":357,"limit":0,"cancelled":711,"orphans":0,"searchesDone":876,"badLines":0,"inFlightNow":0,"maxInFlight":{"TK":14,"LH":11,"EK":18,"KL":11,"AF":15,"QR":10,"BA":12,"IB":13,"SU":10,"TP":7,"U6":7,"S7":7,"FZ":5,"PC":6,"W6":12,"FR":10,"U2":9,"LX":7,"OS":9,"SK":8,"AY":8,"LO":9,"OK":10,"BT":6,"A3":10,"RO":12,"FB":10,"JU":7,"MS":6,"RJ":7,"ME":7,"PS":10,"HY":7,"KC":11,"J2":6,"VY":8,"UX":6,"AZ":9,"G9":7,"DY":9}}

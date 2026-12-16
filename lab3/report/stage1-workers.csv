@@ -1,0 +1,17 @@
+mode,threads,threshold,query,worker,work,routes,run
+forkjoin,8,4,6,forkjoin-1,37343959,61756865,1
+forkjoin,8,4,6,forkjoin-2,32500666,55662155,1
+forkjoin,8,4,6,forkjoin-3,39543334,65549175,1
+forkjoin,8,4,6,forkjoin-4,34293749,60098985,1
+forkjoin,8,4,6,forkjoin-5,42319291,79489610,1
+forkjoin,8,4,6,forkjoin-6,38236584,68817060,1
+forkjoin,8,4,6,forkjoin-7,48528709,88447048,1
+forkjoin,8,4,6,forkjoin-8,35228084,57492371,1
+static,8,4,6,static-1,42865000,74189941,1
+static,8,4,6,static-2,29478750,50215358,1
+static,8,4,6,static-3,38922625,65441731,1
+static,8,4,6,static-4,42040541,60631949,1
+static,8,4,6,static-5,39531500,67006365,1
+static,8,4,6,static-6,48419417,75993117,1
+static,8,4,6,static-7,40756542,66904235,1
+static,8,4,6,static-8,45607625,76930573,1

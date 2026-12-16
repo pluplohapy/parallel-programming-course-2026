@@ -24,7 +24,7 @@ public class Generator {
             double x = random.nextDouble() * total;
             int idx = Arrays.binarySearch(cdf, x);
             if (idx < 0) idx = -idx - 1;
-            values[i] = Math.clamp(idx, 1, MAX_K);
+            values[i] = Math.max(1, Math.min(idx, MAX_K));
         }
         return values;
     }

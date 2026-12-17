@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="462" viewBox="0 0 960 462" font-family="Arial, sans-serif" fill="#192d46">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="25" y="37.0" font-size="25" text-anchor="start">Java · Время выполнения от числа партиций</text>
+<text x="25" y="65.0" font-size="16" text-anchor="start">Среднее за 3 запуска, мс · 4 маппера · seed 404</text>
+<path d="M560 97h36" stroke="#3754b8" stroke-width="4"/>
+<text x="607" y="103.0" font-size="17" text-anchor="start">L1 · по заказам</text>
+<path d="M750 97h36" stroke="#00816d" stroke-width="4" stroke-dasharray="8 4"/>
+<text x="797" y="103.0" font-size="17" text-anchor="start">L2 · с Combiner</text>
+<path d="M100 380h780" stroke="#d6e0e9"/>
+<text x="89" y="385.0" font-size="14" text-anchor="end">0</text>
+<path d="M100 330h780" stroke="#d6e0e9"/>
+<text x="89" y="335.0" font-size="14" text-anchor="end">300</text>
+<path d="M100 280h780" stroke="#d6e0e9"/>
+<text x="89" y="285.0" font-size="14" text-anchor="end">600</text>
+<path d="M100 230h780" stroke="#d6e0e9"/>
+<text x="89" y="235.0" font-size="14" text-anchor="end">900</text>
+<path d="M100 180h780" stroke="#d6e0e9"/>
+<text x="89" y="185.0" font-size="14" text-anchor="end">1200</text>
+<path d="M100 130h780" stroke="#d6e0e9"/>
+<text x="89" y="135.0" font-size="14" text-anchor="end">1500</text>
+<text x="100" y="409.0" font-size="16" text-anchor="middle">1</text>
+<text x="295" y="409.0" font-size="16" text-anchor="middle">2</text>
+<text x="490" y="409.0" font-size="16" text-anchor="middle">4</text>
+<text x="685" y="409.0" font-size="16" text-anchor="middle">8</text>
+<text x="880" y="409.0" font-size="16" text-anchor="middle">16</text>
+<text x="100" y="191.2" font-size="14" text-anchor="middle">1072,7</text>
+<circle cx="100" cy="201.2" r="4" fill="#3754b8"/>
+<text x="295" y="190.6" font-size="14" text-anchor="middle">1076,6</text>
+<circle cx="295" cy="200.6" r="4" fill="#3754b8"/>
+<text x="490" y="177.3" font-size="14" text-anchor="middle">1156,5</text>
+<circle cx="490" cy="187.3" r="4" fill="#3754b8"/>
+<text x="685" y="186.0" font-size="14" text-anchor="middle">1104,0</text>
+<circle cx="685" cy="196.0" r="4" fill="#3754b8"/>
+<text x="880" y="189.1" font-size="14" text-anchor="middle">1085,4</text>
+<circle cx="880" cy="199.1" r="4" fill="#3754b8"/>
+<polyline points="100,201.2 295,200.6 490,187.3 685,196.0 880,199.1" fill="none" stroke="#3754b8" stroke-width="3"/>
+<text x="100" y="349.3" font-size="14" text-anchor="middle">310,3</text>
+<circle cx="100" cy="328.3" r="4" fill="#00816d"/>
+<text x="295" y="349.2" font-size="14" text-anchor="middle">310,8</text>
+<circle cx="295" cy="328.2" r="4" fill="#00816d"/>
+<text x="490" y="348.6" font-size="14" text-anchor="middle">314,2</text>
+<circle cx="490" cy="327.6" r="4" fill="#00816d"/>
+<text x="685" y="340.7" font-size="14" text-anchor="middle">361,8</text>
+<circle cx="685" cy="319.7" r="4" fill="#00816d"/>
+<text x="880" y="347.3" font-size="14" text-anchor="middle">322,4</text>
+<circle cx="880" cy="326.3" r="4" fill="#00816d"/>
+<polyline points="100,328.3 295,328.2 490,327.6 685,319.7 880,326.3" fill="none" stroke="#00816d" stroke-width="3" stroke-dasharray="8 4"/>
+<text x="490" y="442.0" font-size="17" text-anchor="middle">Число партиций P</text>
+</svg>

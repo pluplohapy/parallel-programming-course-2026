@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="251" viewBox="0 0 960 251" font-family="Arial, sans-serif" fill="#192d46">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="25" y="37.0" font-size="25" text-anchor="start">Java · Число записей в журнале shuffle</text>
+<text x="25" y="65.0" font-size="16" text-anchor="start">4 партиции · 4 маппера · seed 404</text>
+<text x="25" y="116.0" font-size="17" text-anchor="start">L1 · по заказам</text>
+<rect x="215" y="95" width="640.0" height="30" fill="#3754b8" rx="4"/>
+<text x="868" y="116.0" font-size="18" text-anchor="start">33 422</text>
+<text x="25" y="168.0" font-size="17" text-anchor="start">L2 · с Combiner</text>
+<rect x="215" y="147" width="23.0" height="30" fill="#00816d" rx="4"/>
+<text x="251" y="168.0" font-size="18" text-anchor="start">1 200</text>
+<text x="25" y="220.0" font-size="17" text-anchor="start">L4 · с повторами</text>
+<rect x="215" y="199" width="23.6" height="30" fill="#bc6426" rx="4"/>
+<text x="252" y="220.0" font-size="18" text-anchor="start">1 233</text>
+</svg>
